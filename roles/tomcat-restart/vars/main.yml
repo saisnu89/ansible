@@ -1,0 +1,5 @@
+
+
+user: cmsq
+bin_dir: /app/yelp/tomcat_home/bin/
+port: 8081

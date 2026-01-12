@@ -1,0 +1,24 @@
+---
+- name: Start tomcat
+#  become: yes
+#  become_user: "{{ user }}"
+  async: 10
+  poll: 0
+  shell:
+   "./startup.sh"
+  args:
+    chdir: "{{ bin_dir }}" 
+  register: out_start
+  tags: out_start
+
+- debug: var=out_start.stdout_lines  
+
+- name: Validate if tomcat is UP
+  tags: tomvalidate
+  wait_for:
+    host: "localhost"
+    port: "{{ port }}"
+    delay: 10
+    timeout: 30
+    state: started
+    msg: "Tomcat server is not running"

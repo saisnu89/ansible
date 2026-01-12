@@ -1,0 +1,11 @@
+---
+- name: stop tomcat
+#  become: yes
+#  become_user: "{{ user }}"
+  shell:
+   "./shutdown.sh"
+  args:
+    chdir: "{{ bin_dir }}" 
+  register: out_stop
+
+- debug: var=out_stop.stdout_lines

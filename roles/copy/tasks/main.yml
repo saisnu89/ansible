@@ -1,0 +1,4 @@
+---
+tasks:
+- include: roles/copy/tasks/file.yml
+#- include: roles/copy/tasks/dir.yml

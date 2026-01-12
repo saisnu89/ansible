@@ -1,0 +1,9 @@
+---
+
+- include: roles/tomcat-restart/tasks/stop.yml
+    
+- include: roles/tomcat-restart/tasks/check.yml
+
+- include: roles/tomcat-restart/tasks/start.yml
+
+- include: roles/tomcat-restart/tasks/check.yml

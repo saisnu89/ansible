@@ -1,0 +1,9 @@
+#Remember /tmp copies /tmp and /tmp* but /tmp/ copies only /tmp/*
+---
+    - name: Copying the Directory and its contents
+      copy:
+        src: {{ src_obj }}
+        dest: {{ dst_obj }}
+        owner: {{ owner }}
+        group: {{ group }}        
+        mode: {{ mode }}

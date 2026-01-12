@@ -1,0 +1,8 @@
+---
+- name: check listening ports for java
+#  become: yes
+  shell: "netstat -ntlp | grep java"
+  register: out_net_start
+  ignore_errors: true
+
+- debug: var=out_net_start.stdout_lines

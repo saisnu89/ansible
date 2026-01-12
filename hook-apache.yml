@@ -1,0 +1,9 @@
+#This playbook calls the roles
+
+---
+- hosts: all
+  become: true
+  roles:
+    - apache
+  vars:
+    - doc_root: /var/www/example

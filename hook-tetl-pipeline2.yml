@@ -1,0 +1,8 @@
+#This playbook calls the role copy
+
+---
+- hosts: personalvm
+  become: true
+  gather_facts: no
+  roles:
+    - tetl-pipeline2

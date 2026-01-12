@@ -1,0 +1,6 @@
+
+---
+- hosts: personalvm
+  become: true
+  roles:
+    - tetl-pipeline3

@@ -1,0 +1,14 @@
+#simple variables
+
+owner_user: nbtprod
+src_obj: /tmp/file1
+dest_obj: /var/www/html/
+obj_permission: 644
+
+#list variables. Use this as region: "{{ region[0] }}"
+region:
+  - northeast
+  - southeast
+  - midwest
+
+

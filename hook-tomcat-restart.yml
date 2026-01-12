@@ -1,0 +1,5 @@
+---
+- hosts: ajp-0
+  userL {{user}}
+  roles: 
+    - tomcat-restart

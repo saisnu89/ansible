@@ -1,0 +1,63 @@
+---
+  - name: Restart Tomcat
+    hosts: ajp-0
+    gather_facts: no
+
+    vars:
+      bin_dir: /app/solr/solr-8081/tomcat/bin
+      port: 8081
+      user: svc_islrv
+ 
+    tasks:
+
+    - name: stop tomcat
+      become: yes
+      become_user: "{{ user }}"
+      shell:
+       "./shutdown.sh"
+      args:
+        chdir: "{{ bin_dir }}" 
+      register: out_stop
+
+    - debug: var=out_stop.stdout_lines
+    
+    - name: check process
+      become: yes
+      shell: "netstat -ntlp"
+      register: out_net_stop
+
+    - debug: var=out_net_stop.stdout_lines
+
+
+    - name: Start tomcat
+      become: yes
+      become_user: "{{ user }}"
+      async: 10
+      poll: 0
+      shell:
+         "./startup.sh"
+      args:
+        chdir: "{{ bin_dir }}" 
+      register: out_start
+      tags: out_start
+
+    - debug: var=out_start.stdout_lines  
+
+    - name: Validate if tomcat is UP
+      tags: tomvalidate
+      wait_for:
+        host: "localhost"
+        port: "{{ port }}"
+        delay: 10
+        timeout: 30
+        state: started
+        msg: "Tomcat server is not running"
+
+    - name: check listening ports for java
+      become: yes
+      shell: "netstat -ntlp | grep java"
+      register: out_net_start
+      ignore_errors: true
+
+    - debug: var=out_net_start.stdout_lines
+  

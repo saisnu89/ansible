@@ -1,0 +1,10 @@
+#This playbook calls the role copy
+
+---
+- hosts: all
+  become: true
+  become_user: some_user
+  roles:
+    - copy
+#  vars:
+#    - doc_root: /var/www/example

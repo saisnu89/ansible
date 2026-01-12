@@ -1,0 +1,11 @@
+---
+   - name: Copy file to remote machines
+     copy: 
+	src: {{ src_obj }} 
+	dest: {{ dst_obj }}
+	owner: {{ owner }}
+	group: {{ group }}
+	mode: {{ mode }}
+	backup: yes
+#   - name: Create an empty file on web group
+#     file: path=/tmp/src_file.txt state=touch
